@@ -28,6 +28,9 @@
 5. **游戏资产版权** —— 《明日方舟》《明日方舟：终末地》相关商标、角色与美术资产版权归 **鹰角网络（HYPERGRYPH）** 及其各自权利人所有。本仓库不包含任何游戏专有提取资产，为非官方粉丝技术项目，与鹰角网络无关且未获其授权。
    *All Arknights / Arknights: Endfield trademarks and assets belong to HYPERGRYPH. No extracted proprietary game assets are included.*
 
+6. **单一平台验证** —— 本项目仅在 **联想拯救者 Y700 四代（Lenovo Legion Y700 Gen 4 / Snapdragon 8 Elite / Adreno 830 / Android 16 / 165 Hz）** 上完成实验性部署与验证，**未适配其他设备**。在其他机型、SoC、屏幕尺寸或系统版本上使用时，需自行调整布局锚点、渲染缩放与交换链参数并重新验证，风险自担。
+   *Validated only on Lenovo Legion Y700 Gen 4. Not adapted to any other device; porting elsewhere requires your own adjustments and re-validation.*
+
 ---
 
 <div align="center">

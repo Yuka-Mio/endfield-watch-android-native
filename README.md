@@ -6,6 +6,7 @@
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![AI-Assisted](https://img.shields.io/badge/AI--Assisted-Code-8A2BE2)](#ai-辅助生成声明ai-assisted-notice)
 [![Made by](https://img.shields.io/badge/Made%20by-Google%20Antigravity-ff69b4)](#ai-辅助生成声明ai-assisted-notice)
+[![Tested on](https://img.shields.io/badge/Tested%20on-Legion%20Y700%20Gen%204-1f6feb)](#实验平台与兼容性重要)
 
 > 🤖 **本仓库由 AI 辅助生成，由 Google Antigravity（谷歌反重力）制作。**
 > 完整声明见 [AI 辅助生成声明](#ai-辅助生成声明ai-assisted-notice) 与 [NOTICE.md](./NOTICE.md)。
@@ -14,11 +15,14 @@
 
 已在 **Lenovo Legion Y700 Gen 4（Snapdragon 8 Elite / Adreno 830 / Android 16 / 165 Hz）** 上完成真机实测，稳定运行且无需 Root。
 
+> ⚠️ **适配范围：本项目仅在联想拯救者 Y700 四代上完成实验性部署，未适配其他设备。** 换机型通常需要自行调整布局锚点、渲染缩放与交换链参数，详见 [实验平台与兼容性](#实验平台与兼容性重要)。
+
 ---
 
 ## 目录
 
 - [核心特性](#核心特性)
+- [实验平台与兼容性](#实验平台与兼容性重要)
 - [目录结构](#目录结构)
 - [开源资源与致谢](#开源资源与致谢open-source-attributions)
 - [编译指南](#编译指南)
@@ -53,6 +57,40 @@ Android Java / Kotlin 侧可将任意 `Canvas` 或 `Bitmap` 实时推送为 Vulk
 | `desktop.top.icon.*`、`desktop.top.weather`、`desktop.top.battery` | 顶部弧形功能图标、双胶囊天气与电量条 |
 | `desktop.banner.bg`、`desktop.banner.news`、`desktop.banner.prgs` | 右上通知轮播公告栏 |
 | `desktop.profile.avatar`、`desktop.profile.background` | 左下多媒体卡片播放器 |
+
+---
+
+## 实验平台与兼容性（重要）
+
+本项目的所有真机验证均在同一台设备上完成，**没有在其他任何机型上做过适配或测试**。
+
+### 实验部署平台
+
+| 项目 | 配置 |
+| :--- | :--- |
+| **设备** | 联想拯救者 Y700 四代（Lenovo Legion Y700 Gen 4，8.8 英寸平板） |
+| **SoC / GPU** | 高通骁龙 8 Elite（Snapdragon 8 Elite）/ Adreno 830 |
+| **系统** | Android 16（API 36） |
+| **屏幕** | 165 Hz 高刷新率，原生高刷区间 120–165 Hz |
+| **部署形态** | 锁屏 HUD 场景，无需 Root |
+| **验证状态** | 实验性部署，长时间运行稳定 |
+
+### 适配范围声明
+
+> ⚠️ **本项目未适配其他设备。** 除联想拯救者 Y700 四代以外，任何机型、SoC、屏幕尺寸与系统版本均**未经测试**，不保证可用。
+
+不同设备在以下方面存在差异，直接套用大概率出现显示错位、比例拉伸、错帧或渲染异常；若要在其他设备上运行，**需要自行调整并重新验证**：
+
+| 需自行调整的项 | 说明 |
+| :--- | :--- |
+| **布局锚点与安全区** | `android_src/` 中的视口尺寸、边距常量，以及 `shellDir` 内的场景布局数据，需按目标设备的实际分辨率与长宽比重新计算 |
+| **渲染缩放** | `upstream/core/render_scale.hpp` 与 `VkAndroidHost::resize()` 的缩放系数默认按 8.8 英寸 / 高 DPI 标定 |
+| **纹理压缩能力** | 非 Adreno 或未暴露 `textureCompressionBC` 的设备会回退到 bcdec 软件解码，性能表现需自行实测 |
+| **交换链与帧同步** | Present mode、图像数量与 120–165 Hz 的刷新率假设，需按设备实际能力调整 |
+| **表面与输入通道** | 触摸、陀螺仪事件频率与 `Surface` 生命周期行为随 ROM / 厂商定制而异 |
+| **系统版本** | 仅在 Android 16 上验证；较低版本可能缺少所需 Vulkan 扩展或行为不一致 |
+
+> 换言之：**这是一个针对单一设备的实验性移植，不是通用库。** 在其他设备上使用属于自行改造，由此产生的问题与本项目无关。
 
 ---
 
@@ -186,6 +224,7 @@ cmake --build build-arm64 --parallel
 
 - 本仓库原创的 Android Vulkan / JNI 移植代码及上游核心代码均以 **MIT License** 开源。
 - 本仓库代码与文档为 **AI 辅助生成**，由 **Google Antigravity（谷歌反重力）** 制作，使用前请自行评估与测试。
+- **本项目仅在联想拯救者 Y700 四代上完成实验性部署，未适配其他设备。** 其他机型需自行调整并重新验证，由此产生的后果由使用者自行承担。
 - 《明日方舟》（Arknights）、《明日方舟：终末地》（Arknights: Endfield）及相关商标、角色、美术资产与音频版权归 **鹰角网络（HYPERGRYPH）** 及其各自权利人所有。本项目为非官方粉丝技术研究与学习移植项目，与鹰角网络无任何关联，亦未获其授权或背书。
 
 ---
