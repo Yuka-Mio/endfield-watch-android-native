@@ -1,0 +1,23 @@
+# Build outputs & intermediate object files
+build/
+build-*/
+*.o
+*.a
+*.d
+*.log
+
+# Proprietary runtime packets (must NOT be committed to public repos)
+portable/
+*.exe
+*.zip
+*.ehscene
+*.spv
+*.ttf
+*.mp3
+*.m4a
+
+# IDE & OS metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
