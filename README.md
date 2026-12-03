@@ -7,6 +7,9 @@
 [![AI-Assisted](https://img.shields.io/badge/AI--Assisted-Code-8A2BE2)](#ai-辅助生成声明ai-assisted-notice)
 [![Made by](https://img.shields.io/badge/Made%20by-Google%20Antigravity-ff69b4)](#ai-辅助生成声明ai-assisted-notice)
 [![Tested on](https://img.shields.io/badge/Tested%20on-Legion%20Y700%20Gen%204-1f6feb)](#实验平台与兼容性重要)
+[![Download](https://img.shields.io/badge/Download-libendfield__watch.so-2ea44f)](./jniLibs/arm64-v8a/libendfield_watch.so)
+
+> 📦 **预编译库直链**：[`jniLibs/arm64-v8a/libendfield_watch.so`](./jniLibs/arm64-v8a/libendfield_watch.so) — 3.10 MB（3,251,792 字节），SHA256 `B5E9D84D…BB61A3`，单文件即插即用。
 
 > 🤖 **本仓库由 AI 辅助生成，由 Google Antigravity（谷歌反重力）制作。**
 > 完整声明见 [AI 辅助生成声明](#ai-辅助生成声明ai-assisted-notice) 与 [NOTICE.md](./NOTICE.md)。
@@ -109,7 +112,9 @@ endfield-watch-android-native/
 │   └── native/                         # source_scene、source_graphics 与 iOrange/bcdec（bcdec.h）
 ├── java/                               # Android Java 侧 JNI 桥接类（含完整 Javadoc 注释）
 │   └── com/y700/hudlock/poc/NativeWatchBridge.java
-├── prebuilt/                           # 预编译产物（可直接放入 app/src/main/jniLibs/）
+├── jniLibs/                            # 可直接复制进 Android 工程的预编译库（与 prebuilt/ 内容一致）
+│   └── arm64-v8a/libendfield_watch.so
+├── prebuilt/                           # 预编译产物归档（与 jniLibs/ 同一二进制）
 │   └── arm64-v8a/libendfield_watch.so
 ├── CMakeLists.txt                      # 标准 Android NDK CMake 构建配置
 ├── build_native_so.ps1                 # Windows 一键编译 libendfield_watch.so 脚本
@@ -179,9 +184,11 @@ cmake --build build-arm64 --parallel
 
 ### 方式三：直接使用预编译库
 
-1. 将 `prebuilt/arm64-v8a/libendfield_watch.so` 复制到 Android 工程的 `app/src/main/jniLibs/arm64-v8a/`；
-2. 将 `java/com/y700/hudlock/poc/NativeWatchBridge.java` 引入工程；
+1. 把 [`jniLibs/arm64-v8a/libendfield_watch.so`](./jniLibs/arm64-v8a/libendfield_watch.so) 整个 `arm64-v8a` 目录复制到 Android 工程的 `app/src/main/jniLibs/` 下（仓库里的 `jniLibs/` 就是按这个结构放的，可直接整体拖入）；
+2. 将 [`java/com/y700/hudlock/poc/NativeWatchBridge.java`](./java/com/y700/hudlock/poc/NativeWatchBridge.java) 引入工程；
 3. 通过 `NativeWatchBridge` 调用对应 JNI 接口。
+
+> 仓库中 `jniLibs/` 与 `prebuilt/` 下的 `.so` 为**同一份二进制**（SHA256 一致），前者方便直接复制，后者作为归档。
 
 > 该 `.so` 已静态链接 `libc++`，运行时只依赖 Android 系统库（`libvulkan.so`、`libandroid.so`、`liblog.so` 以及系统自带的 `libc` / `libm` / `libdl`），无需额外打包 `libc++_shared.so`。
 
