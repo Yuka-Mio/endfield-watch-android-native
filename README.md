@@ -224,6 +224,7 @@ cmake --build build-arm64 --parallel
 2. AI 生成部分**不改变**上游项目（[DDDuoDuo/EndfieldHUD](https://github.com/DDDuoDuo/EndfieldHUD) 等）原有的开源许可证与署名要求，详见 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md)。
 3. AI 生成代码可能存在未被发现的缺陷、平台差异或与上游实现的行为偏差，**使用前请自行评估与测试**。本项目按 MIT 协议「按原样（AS IS）」提供，不附带任何明示或暗示担保。
 4. 引用、转载或二次分发本仓库内容时，请一并保留 **AI 辅助生成** 与 **「由 Google Antigravity 制作」** 两项标识。
+5. Git 提交作者为**本仓库维护者**；AI 参与情况记录在每条提交信息的 `AI-Assisted: true` 与 `Assisted-by: Google Antigravity` 尾注中。
 
 ---
 
