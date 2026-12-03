@@ -5,9 +5,9 @@
 [![Standard](https://img.shields.io/badge/C%2B%2B-C%2B%2B20-00599C)](#)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![AI-Assisted](https://img.shields.io/badge/AI-Assisted%20Code-8A2BE2)](#ai-辅助生成声明ai-assisted-notice)
-[![Made by](https://img.shields.io/badge/Made%20by-Anti--Gravity-ff69b4)](#ai-辅助生成声明ai-assisted-notice)
+[![Made by](https://img.shields.io/badge/Made%20by-Google%20Antigravity-ff69b4)](#ai-辅助生成声明ai-assisted-notice)
 
-> 🤖 **AI 辅助生成（AI-Assisted）** ｜ 由 **反重力（Anti-Gravity）** 制作 · 详见文末 [AI 辅助生成声明](#ai-辅助生成声明ai-assisted-notice)
+> 🤖 **AI 辅助生成（AI-Assisted）** ｜ 由 **Google Antigravity（谷歌反重力）** 制作 · 详见文末 [AI 辅助生成声明](#ai-辅助生成声明ai-assisted-notice)
 
 基于上游开源项目 **[DDDuoDuo/EndfieldHUD](https://github.com/DDDuoDuo/EndfieldHUD)** 移植重构的 **Android ARM64 原生 Vulkan 3D 终末地终端（Watch）渲染引擎动态库**（`libendfield_watch.so`），专为高刷平板/手机锁屏 HUD 场景打造（已在 **Lenovo Legion Y700 Gen 4 / Snapdragon 8 Elite / Adreno 830 / Android 16 / 165Hz** 真机实测稳定运行，免 Root）。
 
@@ -52,7 +52,7 @@ endfield-watch-android-native/
 ├── CMakeLists.txt                      # 标准 Android NDK CMake 构建配置
 ├── build_native_so.ps1                 # Windows 一键编译 libendfield_watch.so 脚本
 ├── THIRD-PARTY-NOTICES.md              # 完整开源组件清单、仓库链接与许可证声明
-├── NOTICE.md                           # AI 辅助生成声明（由反重力制作）
+├── NOTICE.md                           # AI 辅助生成声明（由 Google Antigravity 制作）
 └── LICENSE                             # MIT License
 ```
 
@@ -122,12 +122,12 @@ cmake --build build-arm64 --parallel
 
 ## AI 辅助生成声明（AI-Assisted Notice）
 
-> **本仓库内容由 AI 辅助生成，由「反重力（Anti-Gravity）」制作。**
+> **本仓库内容由 AI 辅助生成，由「Google Antigravity（谷歌反重力）」制作。**
 
 | 项目 | 说明 |
 | :--- | :--- |
 | **生成方式** | **AI 辅助生成（AI-Assisted Generation）** —— 代码迁移、中文技术注释、CMake 构建配置、文档与开源合规清单均在 AI 辅助下完成 |
-| **制作方** | **反重力（Anti-Gravity）** |
+| **制作方** | **Google Antigravity**（谷歌官方 AI 编程 IDE，中文俗称「反重力」，基于 Gemini 3） |
 | **人类参与** | 需求定义、架构决策、真机联调与最终审阅 |
 | **适用范围** | `android_src/` 下的移植层、`CMakeLists.txt`、`build_native_so.ps1`、`README.md`、`THIRD-PARTY-NOTICES.md` 及 Git 提交信息 |
 
@@ -136,21 +136,21 @@ cmake --build build-arm64 --parallel
 1. 本项目属于 **AI 辅助生成内容（AI-assisted content）**，AI 参与了源码移植、注释撰写、构建脚本与文档的生成，最终由人类审阅并负责发布。
 2. AI 生成部分不改变上游项目（[DDDuoDuo/EndfieldHUD](https://github.com/DDDuoDuo/EndfieldHUD) 等）原有的开源许可证与署名要求，详见 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md)。
 3. AI 生成代码可能存在未被发现的缺陷、平台差异或与上游实现的行为偏差，**请在使用前自行评估与测试**；本项目按 MIT 协议「按原样（AS IS）」提供，不附带任何明示或暗示担保。
-4. 引用、转载或二次分发本仓库内容时，请一并保留本条 **AI 辅助生成** 与 **「由反重力制作」** 的标识。
+4. 引用、转载或二次分发本仓库内容时，请一并保留本条 **AI 辅助生成** 与 **「由 Google Antigravity 制作」** 的标识。
 
 ---
 
 ## 版权与免责声明
 
 - 本仓库原创 Android Vulkan/JNI 移植代码及上游核心代码采用 **MIT License** 开源。
-- 本仓库代码与文档为 **AI 辅助生成（AI-Assisted）**，由 **反重力（Anti-Gravity）** 制作，使用前请自行评估与测试。
+- 本仓库代码与文档为 **AI 辅助生成（AI-Assisted）**，由 **Google Antigravity（谷歌反重力）** 制作，使用前请自行评估与测试。
 - 《明日方舟》（Arknights）、《明日方舟：终末地》（Arknights: Endfield）及其相关商标、角色、美术资产与音频版权归 **鹰角网络（HYPERGRYPH）** 及其各自权利人所有。本项目为非官方粉丝技术研究与学习移植项目，与鹰角网络无任何关联或授权背书。
 
 ---
 
 <div align="center">
 
-**🤖 AI 辅助生成 · 由 反重力（Anti-Gravity）制作**
+**🤖 AI 辅助生成 · 由 Google Antigravity（谷歌反重力）制作**
 
 </div>
 

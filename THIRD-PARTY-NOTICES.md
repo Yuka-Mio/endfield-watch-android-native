@@ -1,6 +1,6 @@
 # Third-Party Notices & Open-Source Attributions
 
-> **AI-Assisted Notice:** This repository and its derived porting code, comments, build scripts and documentation are **AI-assisted generated (AI 辅助生成)** and are produced by **Anti-Gravity (反重力)**. The generated portions do not alter the upstream licenses or attribution requirements reproduced below. See [README.md](./README.md#ai-辅助生成声明ai-assisted-notice).
+> **AI-Assisted Notice:** This repository and its derived porting code, comments, build scripts and documentation are **AI-assisted generated (AI 辅助生成)** and are produced by **Google Antigravity（谷歌反重力）**. The generated portions do not alter the upstream licenses or attribution requirements reproduced below. See [README.md](./README.md#ai-辅助生成声明ai-assisted-notice).
 
 `endfield-watch-android-native` (`libendfield_watch.so`) incorporates or builds upon the following open-source software components. Each component retains its own copyright and license terms reproduced below.
 
