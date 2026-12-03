@@ -8,7 +8,7 @@
  * 2. 动态贴图热更新槽位 (CustomTextureEntry)：
  *    将 Android Canvas 绘制的 HiDPI RGBA 纹理实时注入上游 Watch 3D 场景树节点：
  *    - 中央表盘 (desktop.center.clock)：时钟 / 课表 / 电量盘 / 设置 / 歌词音浪 / 双页混音台 / 亮度台
- *    - 左侧四格功能柱 (desktop.lbtn.1 ~ desktop.lbtn.3)：音量 / 亮度 / 手电筒
+ *    - 左侧功能柱槽位 #2–#4 (desktop.lbtn.1 ~ desktop.lbtn.3)：音量 / 亮度 / 手电筒
  *    - 右侧 10 键功能阵 (desktop.rbtn.0 ~ desktop.rbtn.9)：系统快捷开关与应用直达
  *    - 顶部弧形栏 (desktop.top.icon.* / desktop.top.weather / desktop.top.battery)
  *    - 右上通知公告栏 (desktop.banner.*) 与左下多媒体卡片 (desktop.profile.*)

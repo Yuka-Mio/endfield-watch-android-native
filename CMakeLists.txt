@@ -61,9 +61,10 @@ target_compile_options(endfield_watch PRIVATE
     -fPIC
     -Wall
     -Wno-unused-function
+    -Wno-misleading-indentation
 )
 
-# 查找并链接 Android 系统原生存根库（Vulkan / ANativeWindow / Logcat）
+# 查找并链接 Android 系统原生库（Vulkan / ANativeWindow / Logcat）
 find_library(VULKAN_LIB vulkan REQUIRED)
 find_library(ANDROID_LIB android REQUIRED)
 find_library(LOG_LIB log REQUIRED)

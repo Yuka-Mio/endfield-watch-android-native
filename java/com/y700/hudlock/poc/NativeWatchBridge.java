@@ -42,7 +42,7 @@ public final class NativeWatchBridge {
      * <p>常用槽位 ID：</p>
      * <ul>
      *   <li>{@code desktop.center.clock} — 中央表盘动态内容（时钟 / 课表 / 电量 / 混音台 / 亮度 / 歌词）</li>
-     *   <li>{@code desktop.lbtn.1} ~ {@code desktop.lbtn.3} — 左侧四格功能柱（音量 / 亮度 / 手电筒）</li>
+     *   <li>{@code desktop.lbtn.1} ~ {@code desktop.lbtn.3} — 左侧功能柱槽位 #2–#4（音量 / 亮度 / 手电筒）</li>
      *   <li>{@code desktop.rbtn.0} ~ {@code desktop.rbtn.9} — 右侧 10 个工业功能按键</li>
      *   <li>{@code desktop.top.weather} / {@code desktop.top.battery} — 顶部天气与电量胶囊</li>
      *   <li>{@code desktop.banner.bg} / {@code desktop.profile.background} — 右上公告栏与左下音乐卡片</li>

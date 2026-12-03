@@ -1,21 +1,31 @@
 # Third-Party Notices & Open-Source Attributions
 
-> **AI-Assisted Notice:** This repository and its derived porting code, comments, build scripts and documentation are **AI-assisted generated (AI 辅助生成)** and are produced by **Google Antigravity（谷歌反重力）**. The generated portions do not alter the upstream licenses or attribution requirements reproduced below. See [README.md](./README.md#ai-辅助生成声明ai-assisted-notice).
+> **AI-Assisted Notice —** This repository, together with its porting code, comments, build scripts and documentation, is **AI-assisted generated (AI 辅助生成)** and produced by **Google Antigravity** (谷歌反重力). The generated portions do not alter any upstream license or attribution requirement reproduced below. See [README.md](./README.md#ai-辅助生成声明ai-assisted-notice) and [NOTICE.md](./NOTICE.md).
 
-`endfield-watch-android-native` (`libendfield_watch.so`) incorporates or builds upon the following open-source software components. Each component retains its own copyright and license terms reproduced below.
+> **Intellectual Property Notice —** *Arknights*, *Arknights: Endfield*, and their artwork, UI designs, audio, branding and extracted game resources belong to **HYPERGRYPH** and their respective rights holders. None of those assets are included in this repository; they are expressly excluded from the MIT License. This is an unofficial fan technical project and is neither affiliated with nor endorsed by HYPERGRYPH.
 
-> **Intellectual Property Notice:** *Arknights*, *Arknights: Endfield*, their artwork, UI designs, audio, branding, and extracted game resources belong to **HYPERGRYPH** and their respective owners. They are **not** included in this repository and are excluded from the MIT License. This is an unofficial fan technical port and is not affiliated with or endorsed by HYPERGRYPH.
+`endfield-watch-android-native`（`libendfield_watch.so`）incorporates, builds upon, or references the following open-source components. Each component retains its own copyright and license terms, reproduced in full below where required.
+
+## Summary
+
+| # | Component | License | Role |
+| :-: | :--- | :--- | :--- |
+| 1 | EndfieldHUD (DDDuoDuo) | MIT | Upstream C++20 Watch engine core |
+| 2 | bcdec (iOrange) | MIT / The Unlicense | BC1–BC7 software texture decoder |
+| 3 | Unity uGUI | MIT | 9-slice / tiled / radial-fill geometry reference |
+| 4 | Vulkan-Headers (Khronos) + Android NDK | Apache-2.0 / MIT | Headers and toolchain |
+| 5 | Open-Meteo / LRCLIB | Public APIs | Used by the companion app only |
 
 ---
 
-## 1. EndfieldHUD (Upstream C++20 Watch Engine Core)
+## 1. EndfieldHUD — Upstream C++20 Watch Engine Core
 
 - **Repository:** https://github.com/DDDuoDuo/EndfieldHUD
 - **Author:** DDDuoDuo
-- **Reference Commit:** `97cab1497e3993d2f5018717448073e977ce1e69`
+- **Reference commit:** `97cab1497e3993d2f5018717448073e977ce1e69`
 - **License:** MIT License
-- **Files Used:** `upstream/core/**`, `upstream/native/source_scene.*`, `upstream/native/source_graphics.hpp`, `upstream/native/watch_presentation.*`, `upstream/native/renderer.hpp`, `upstream/native/layer_*.hpp`
-- **Modifications:** Ported for Android ARM64 NDK r27 + Vulkan 1.1/1.3 (`android_src/vk_source_graphics.*`, `android_src/android_watch_jni.cpp`, `android_src/watch_material_presentation.*`) with dynamic Canvas/RGBA texture injection slots, touch raycast, tactile spring physics, and damped inertial scrolling.
+- **Files used:** `upstream/core/**`, `upstream/native/source_scene.*`, `upstream/native/source_graphics.hpp`, `upstream/native/watch_presentation.*`, `upstream/native/renderer.hpp`, `upstream/native/layer_*.hpp`
+- **Modifications:** Ported to Android arm64-v8a with NDK r27 and Vulkan 1.1/1.3 — see `android_src/vk_source_graphics.*`, `android_src/android_watch_jni.cpp` and `android_src/watch_material_presentation.*`, which add dynamic Canvas/RGBA texture injection slots, touch raycast hit-testing, tactile spring physics and damped inertial scrolling.
 
 ```text
 MIT License
@@ -43,43 +53,49 @@ SOFTWARE.
 
 ---
 
-## 2. bcdec (BC1–BC7 Block Compression Software Decoder)
+## 2. bcdec — BC1–BC7 Block Compression Software Decoder
 
 - **Repository:** https://github.com/iOrange/bcdec
-- **Author:** Sergii "iOrange" Kudlai (with optimizations by Aras Pranckevicius `@aras-p` and Michael Schmidt `@RunDevelopment`)
+- **Author:** Sergii "iOrange" Kudlai, with optimizations by Aras Pranckevičius (`@aras-p`) and Michael Schmidt (`@RunDevelopment`)
 - **Version:** `v0.985`
-- **License:** Dual-licensed under MIT License or The Unlicense
-- **Files Used:** `upstream/native/bcdec.h` (included in `android_src/vk_source_graphics.cpp`)
-- **Purpose:** Zero-dependency software decompression fallback for BC1/BC2/BC3/BC4/BC5/BC6H/BC7 textures on mobile Vulkan GPUs without native `textureCompressionBC`.
+- **License:** dual-licensed under the MIT License or The Unlicense
+- **Files used:** `upstream/native/bcdec.h`, included by `android_src/vk_source_graphics.cpp`
+- **Purpose:** zero-dependency software decompression fallback for BC1/BC2/BC3/BC4/BC5/BC6H/BC7 textures on mobile Vulkan GPUs that do not expose native `textureCompressionBC`.
 
 ```text
-MIT License (Alternative A) / The Unlicense (Alternative B)
+MIT License (option A) / The Unlicense (option B)
 Copyright (c) 2022 Sergii "iOrange" Kudlai
-Full license text is preserved verbatim at the end of upstream/native/bcdec.h.
+
+The full license texts are preserved verbatim at the end of
+upstream/native/bcdec.h.
 ```
 
 ---
 
-## 3. Unity uGUI (Image Geometry Reference)
+## 3. Unity uGUI — Image Geometry Reference
 
 - **Repository:** https://github.com/Unity-Technologies/uGUI
 - **Author:** Unity Technologies
-- **License:** MIT License
-- **Files Related:** `upstream/core/source_image_geometry.cpp` (via `DDDuoDuo/EndfieldHUD`)
-- **Purpose:** Reference geometry math for sliced (9-slice), tiled, and radial-filled UI sprites.
+- **License:** MIT License (identical wording to the MIT text reproduced in Section 1)
+- **Files related:** `upstream/core/source_image_geometry.cpp`, inherited through `DDDuoDuo/EndfieldHUD`
+- **Purpose:** reference geometry math for sliced (9-slice), tiled and radial-filled UI sprites.
 
 ---
 
-## 4. Khronos Vulkan Headers & Android NDK
+## 4. Khronos Vulkan-Headers and the Android NDK
 
-- **Vulkan-Headers Repository:** https://github.com/KhronosGroup/Vulkan-Headers (Apache-2.0 / MIT)
-- **Android NDK Repository:** https://github.com/android/ndk (Apache-2.0)
-- **Purpose:** Provided by the Android NDK toolchain (`<vulkan/vulkan.h>`, `<vulkan/vulkan_android.h>`, `<android/native_window_jni.h>`, `<android/log.h>`, `<jni.h>`) to compile and dynamically link against system `libvulkan.so`, `libandroid.so`, and `liblog.so`.
+- **Vulkan-Headers:** https://github.com/KhronosGroup/Vulkan-Headers — Apache-2.0 (with an MIT-licensed header subset)
+- **Android NDK:** https://github.com/android/ndk — Apache-2.0
+- **Purpose:** supplied by the Android NDK toolchain (`<vulkan/vulkan.h>`, `<vulkan/vulkan_android.h>`, `<android/native_window_jni.h>`, `<android/log.h>`, `<jni.h>`) to compile the library and dynamically link against the system `libvulkan.so`, `libandroid.so` and `liblog.so`.
+- **Note:** no Vulkan loader, ICD, or NDK runtime component is redistributed in this repository; only headers and the compiler/runtime linkage are used.
 
 ---
 
-## 5. Companion Android App Public Open-Source APIs (Informational)
+## 5. Companion App Public APIs (Informational)
 
-The companion lockscreen Android application (outside this `.so` binary) integrates the following open-source/public services:
-- **Open-Meteo** — https://github.com/open-meteo/open-meteo (Public weather forecast API)
-- **LRCLIB** — https://github.com/tranxuanthang/lrclib (Public synced lyrics API)
+The companion Android lockscreen application, which lives outside this `.so` binary, integrates the following open/public services:
+
+- **Open-Meteo** — https://github.com/open-meteo/open-meteo — public weather forecast API
+- **LRCLIB** — https://github.com/tranxuanthang/lrclib — public synced-lyrics API
+
+Neither service is linked into `libendfield_watch.so`.
